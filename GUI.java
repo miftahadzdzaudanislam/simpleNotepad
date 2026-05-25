@@ -7,6 +7,9 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
+import javax.swing.event.UndoableEditEvent;
+import javax.swing.event.UndoableEditListener;
+import javax.swing.undo.UndoManager;
 
 public class GUI implements ActionListener {
     JFrame window; // membuat kotak frame
@@ -21,12 +24,22 @@ public class GUI implements ActionListener {
     JMenu menuFile, menuEdit, menuFormat, menuColor; // membuat menu
     // FILE MENU
     JMenuItem iNew, iOpen, iSave, iSaveAs, iExit; // membuat menu item
+    // EDIT MENU
+    JMenuItem iUndo, iRedo;
     // FORMAT MENU
     JMenuItem iwrap, iFontArial, iFontCSMS, iFontTNR, iFontSize8, iFontSize12, iFontSize16, iFontSize20, iFontSize24, iFontSize28;
     JMenu menuFont, menuFontSize;
+    // COLOR MENU
+    JMenuItem iColor1, iColor2, iColor3;
 
     Function_File file = new Function_File(this); // inisiasi fungsi file
     Function_Format format = new Function_Format(this); // inisiasi fungsi format
+    Function_Color color = new Function_Color(this); // inisiasi fungsi color
+    Function_Edit edit = new Function_Edit(this); // inisiasi fungsi edit
+
+    KeyHandler kHandler = new KeyHandler(this); // inisiasi fungsi keyhandler
+
+    UndoManager um = new UndoManager(); // inisiasi undo manager
 
     public static void main(String[] args) {
         new GUI();
@@ -37,11 +50,15 @@ public class GUI implements ActionListener {
         createTextArea(); // panggil teks area
         createMenuBar(); // panggil menu bar
         createFileMenu(); // panggil file menu
+        createEditMenu(); // penggul edit menu
         createFormatMenu(); // panggil format menu
+        createColorMenu(); // panggil color menu
         
         format.selectedFont = "Arial"; // default font
         format.createFont(16); // default font size
         format.wordWrap();
+
+        color.changeColor("White"); // default color
 
         window.setVisible(true); // visibel frame
     }
@@ -56,6 +73,18 @@ public class GUI implements ActionListener {
 
     public void createTextArea() {
         textArea = new JTextArea(); // inisiasi teks area
+
+        // Menambah fungsi key listener pada teks area
+        textArea.addKeyListener(kHandler);
+
+        // Format untuk menambah fungsi undo & redo ke teks area
+        textArea.getDocument().addUndoableEditListener(
+            new UndoableEditListener() {
+                public void undoableEditHappened(UndoableEditEvent e) {
+                    um.addEdit(e.getEdit());
+                }
+            }
+        );
 
         scrollPane = new JScrollPane(textArea, JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED, JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED); // inisiasi scroll saat ada teksarea dan visibel nya
         scrollPane.setBorder(BorderFactory.createEmptyBorder());
@@ -104,6 +133,18 @@ public class GUI implements ActionListener {
         iExit.addActionListener(this);
         iExit.setActionCommand("Exit");
         menuFile.add(iExit); // menambah menu file Exit
+    }
+
+    public void createEditMenu() {
+        iUndo = new JMenuItem("Undo"); // inisiasi menu item Undo
+        iUndo.addActionListener(this);
+        iUndo.setActionCommand("Undo");
+        menuEdit.add(iUndo); // menambah menu file Undo
+
+        iRedo = new JMenuItem("Redo"); // inisiasi menu item Redo
+        iRedo.addActionListener(this);
+        iRedo.setActionCommand("Redo");
+        menuEdit.add(iRedo); // menambah menu file Redo
     }
 
     public void createFormatMenu() {
@@ -164,6 +205,23 @@ public class GUI implements ActionListener {
         menuFontSize.add(iFontSize28); // menambah submenu font size 28
     }
 
+    public void createColorMenu() {
+        iColor1 = new JMenuItem("White"); // inisiasi menu item Color White
+        iColor1.addActionListener(this);
+        iColor1.setActionCommand("White");
+        menuColor.add(iColor1); // menambah menu format Color White
+
+        iColor2 = new JMenuItem("Black"); // inisiasi menu item Color Black
+        iColor2.addActionListener(this);
+        iColor2.setActionCommand("Black");
+        menuColor.add(iColor2); // menambah menu format Color Black
+
+        iColor3 = new JMenuItem("Blue"); // inisiasi menu item Color Blue
+        iColor3.addActionListener(this);
+        iColor3.setActionCommand("Blue");
+        menuColor.add(iColor3); // menambah menu format Color Blue
+    }
+
     @Override
     public void actionPerformed(ActionEvent e) {
         String command = e.getActionCommand(); // get action listener
@@ -176,6 +234,9 @@ public class GUI implements ActionListener {
             case "SaveAs": file.saveAs(); break;
             case "Exit": file.exit(); break;
 
+            case "Undo": edit.undo(); break;
+            case "Redo": edit.redo(); break;
+
             case "Word Wrap": format.wordWrap(); break;
             case "Arial": format.setFont(command); break;
             case "Comic Sans MS": format.setFont(command); break;
@@ -186,6 +247,10 @@ public class GUI implements ActionListener {
             case "size20": format.createFont(20); break;
             case "size24": format.createFont(24); break;
             case "size28": format.createFont(28); break;
+
+            case "White": color.changeColor(command);; break;
+            case "Black": color.changeColor(command);; break;
+            case "Blue": color.changeColor(command);; break;
         }
     }
 }

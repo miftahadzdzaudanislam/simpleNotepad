@@ -29,7 +29,7 @@ public class Function_File {
             fileAddress = fd.getDirectory(); // ambil path file
             gui.window.setTitle(fileName); // set nama file
         }
-        System.out.println("File Address and file name " + fileAddress + fileName); // debugging alamat file
+        // System.out.println("File Address and file name " + fileAddress + fileName); // debugging alamat file
 
         try {
             BufferedReader br = new BufferedReader(new FileReader(fileAddress + fileName)); // baca isi file dengan fileAddress
@@ -41,6 +41,7 @@ public class Function_File {
                 gui.textArea.append(line + "\n");
             }
             br.close();
+            gui.um.discardAllEdits();
         } catch (Exception e) {
             System.out.println("FILE NOT OPENED!");
         }
