@@ -41,7 +41,7 @@ Pastikan sudah terinstal:
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/miftahadzdzaudanislam/simpleNotepad.git
+git clone https://github.com/miftahadzdzaudanislam/simple-notepad.git
 cd simple-notepad
 ```
 
