@@ -1,7 +1,7 @@
 # 📝 Simple Notepad
 
-Aplikasi desktop sederhana untuk membuat, membuka, dan mengedit catatan teks.  
-Dibuat menggunakan Java untuk kebutuhan belajar dan produktivitas harian.
+Aplikasi desktop ringan untuk membuat, mengedit, dan menyimpan catatan teks.  
+Dibangun dengan Java Swing, cocok untuk keperluan belajar dan produktivitas sehari-hari.
 
 ---
 
@@ -10,7 +10,9 @@ Dibuat menggunakan Java untuk kebutuhan belajar dan produktivitas harian.
 - 🆕 Membuat catatan baru dengan mudah
 - 📂 Membuka file teks (*.txt) dari komputer
 - 💾 Menyimpan catatan ke file *.txt*
-- ✂️ Fungsi edit dasar: cut, copy, paste
+- ✂️ Edit dasar: cut, copy, paste
+- 🔄 Undo & Redo perubahan terakhir
+- 🎨 Ganti warna teks/catatan
 - 🚀 UI minimalis dan ringan
 
 ---
@@ -40,7 +42,7 @@ Pastikan sudah terinstal:
 ### 1. Clone Repository
 ```bash
 git clone https://github.com/miftahadzdzaudanislam/simpleNotepad.git
-cd simpleNotepad
+cd simple-notepad
 ```
 
 ### 2. Kompilasi Aplikasi
@@ -52,7 +54,15 @@ javac *.java
 ```bash
 java Main
 ```
-> **Catatan:** Jika nama file utama berbeda (misal: `SimpleNotepad.java`), sesuaikan perintahnya.
+> **Catatan:** Jika nama file utama berbeda (misal: `GUI.java`), sesuaikan perintahnya.
+
+---
+
+## 💡 Tips & Catatan
+
+- Undo/Redo bisa diakses via menu atau shortcut.
+- Fitur ganti warna membantu personalisasi catatan Anda.
+- Bebas dikembangkan atau dimodifikasi sesuai kebutuhan.
 
 ---
 
@@ -65,4 +75,4 @@ Silakan gunakan, modifikasi, dan distribusikan sesuai kebutuhan.
 
 **Selamat Mencatat! 🚀**
 
-> Dibuat dengan ❤️ menggunakan Java
+> Dibuat dengan ❤️ menggunakan Java.
